@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funtern | Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">Funtern<span class="highlight">.</span></a>
+        </div>
+        
+        <ul class="sidebar-nav">
+            <li class="sidebar-item active">
+                <a href="#"><i class="fas fa-home"></i> Overview</a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#"><i class="fas fa-trophy"></i> Competitions</a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#"><i class="fas fa-video"></i> Workshops</a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#"><i class="fas fa-laptop-code"></i> Bootcamps</a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#"><i class="fas fa-briefcase"></i> Live Projects</a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#" class="sidebar-item-link"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#" id="dash-logout" class="sidebar-item-link text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top header -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search projects, skills, or members...">
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="icon-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+                <div class="user-dropdown">
+                    <span id="dash-username" class="dash-user-name">Loading...</span>
+                    <div id="dash-avatar" class="avatar gradient-avatar">--</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Widgets -->
+        <div class="dashboard-container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner glass-card fade-in">
+                <div class="welcome-text">
+                    <h1 id="welcome-title">Welcome back!</h1>
+                    <p>You have 2 upcoming milestones and 1 new personalized AI insight available today.</p>
+                </div>
+                <button class="btn btn-primary shadow-glow">View Insights</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <!-- Stat Card 1 -->
+                <div class="stat-card glass-card slide-up" style="animation-delay: 0.1s;">
+                    <div class="stat-icon bg-blue-glow"><i class="fas fa-folder-open"></i></div>
+                    <div class="stat-info">
+                        <h3>Active Projects</h3>
+                        <div class="stat-value">4</div>
+                    </div>
+                    <div class="stat-trend positive"><i class="fas fa-arrow-up"></i> 20%</div>
+                </div>
+                <!-- Stat Card 2 -->
+                <div class="stat-card glass-card slide-up" style="animation-delay: 0.2s;">
+                    <div class="stat-icon bg-purple-glow"><i class="fas fa-medal"></i></div>
+                    <div class="stat-info">
+                        <h3>Contest Rank</h3>
+                        <div class="stat-value">Top 5%</div>
+                    </div>
+                    <div class="stat-trend positive"><i class="fas fa-arrow-up"></i> 12 spots</div>
+                </div>
+                <!-- Stat Card 3 -->
+                <div class="stat-card glass-card slide-up" style="animation-delay: 0.3s;">
+                    <div class="stat-icon bg-green-glow"><i class="fas fa-code-branch"></i></div>
+                    <div class="stat-info">
+                        <h3>Skills Mastered</h3>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-trend neutral"><i class="fas fa-minus"></i> Steady</div>
+                </div>
+                <!-- Stat Card 4 -->
+                <div class="stat-card glass-card slide-up" style="animation-delay: 0.4s;">
+                    <div class="stat-icon bg-orange-glow"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <h3>Current Streak</h3>
+                        <div class="stat-value">8 Days</div>
+                    </div>
+                    <div class="stat-trend positive"><i class="fas fa-arrow-up"></i> 2 Days</div>
+                </div>
+            </div>
+
+            <!-- Advanced Dashboard Grid -->
+            <div class="dashboard-grid-advanced">
+                
+                <!-- Main Chart: Learning Progress -->
+                <div class="bento-card glass-card fade-in" style="animation-delay: 0.5s; grid-area: main-chart;">
+                    <div class="card-header">
+                        <h2>Learning Progress</h2>
+                        <select class="chart-filter">
+                            <option>This Week</option>
+                            <option>This Month</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Side Chart: Skill Distribution -->
+                <div class="bento-card glass-card fade-in" style="animation-delay: 0.6s; grid-area: side-chart;">
+                    <div class="card-header">
+                        <h2>Skill Profile</h2>
+                        <button class="icon-btn"><i class="fas fa-ellipsis-h"></i></button>
+                    </div>
+                    <div class="chart-wrapper doughnut-wrapper">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bento-card glass-card fade-in" style="animation-delay: 0.7s; grid-area: activity;">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-icon text-purple"><i class="fas fa-check-circle"></i></div>
+                            <div class="activity-content">
+                                <h4>Completed "Python Async" Bootcamp</h4>
+                                <span class="time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon text-blue"><i class="fas fa-trophy"></i></div>
+                            <div class="activity-content">
+                                <h4>Ranked #4 in Weekend Hackathon</h4>
+                                <span class="time">Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon text-green"><i class="fas fa-upload"></i></div>
+                            <div class="activity-content">
+                                <h4>Submitted React Final Project</h4>
+                                <span class="time">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming -->
+                <div class="bento-card glass-card fade-in" style="animation-delay: 0.8s; grid-area: upcoming;">
+                    <div class="card-header">
+                        <h2>Upcoming</h2>
+                        <button class="btn-text">View All</button>
+                    </div>
+                    <div class="upcoming-list">
+                        <div class="upcoming-item">
+                            <div class="upcoming-date">
+                                <span class="day">14</span>
+                                <span class="month">OCT</span>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>Backend Architecture Live</h4>
+                                <p>Workshop • Online</p>
+                            </div>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-date highlight-date">
+                                <span class="day">18</span>
+                                <span class="month">OCT</span>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>AI Chatbot Project Due</h4>
+                                <p>Assignment Deadline</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Check Authentication strictly for Dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            const userName = localStorage.getItem('funtern_user');
+            if (!userName) {
+                // Redirect user back to login if they try to access dashboard without signing in
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Populate User Data
+            document.getElementById('dash-username').textContent = userName;
+            document.getElementById('dash-avatar').textContent = userName.substring(0, 2).toUpperCase();
+            document.getElementById('welcome-title').textContent = `Welcome back, ${userName.split(' ')[0]}!`;
+
+            // Dashboard specific logout
+            document.getElementById('dash-logout').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('funtern_user');
+                window.location.href = 'login.html';
+            });
+
+            // Initialize Charts
+            initCharts();
+        });
+
+        function initCharts() {
+            // Chart Defaults for Dark Theme
+            Chart.defaults.color = '#cbd5e1';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            
+            // 1. Learning Progress Line Chart
+            const ctxProgress = document.getElementById('progressChart').getContext('2d');
+            
+            // Create Gradient for Line Chart
+            const gradientProgress = ctxProgress.createLinearGradient(0, 0, 0, 400);
+            gradientProgress.addColorStop(0, 'rgba(99, 102, 241, 0.4)'); // Indigo 500
+            gradientProgress.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+            new Chart(ctxProgress, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Hours Spent',
+                        data: [2, 4, 3, 5, 2, 6, 4],
+                        borderColor: '#6366f1',
+                        backgroundColor: gradientProgress,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#8b5cf6',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4 // Smooth curves
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: '#fff',
+                            bodyColor: '#cbd5e1',
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1,
+                            padding: 10,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)', drawBorder: false }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false }
+                        }
+                    }
+                }
+            });
+
+            // 2. Skill Distribution Doughnut Chart
+            const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctxSkills, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Frontend', 'Backend', 'UI/UX', 'Data Structures'],
+                    datasets: [{
+                        data: [40, 30, 15, 15],
+                        backgroundColor: [
+                            '#3b82f6', // blue
+                            '#8b5cf6', // purple
+                            '#10b981', // green
+                            '#f59e0b'  // amber
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
